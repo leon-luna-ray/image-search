@@ -2,12 +2,12 @@ import React from 'react';
 import ImageCard from './ImageCard';
 import './ImageList.css';
 
-const ImageList = (props) => {
-  // destucture the needed properties from the data
-  const images = props.images.map((image) => {
-    return <ImageCard key={image.id} image={image} />;
-  });
-  return <div className='img-list'>{images}</div>;
-};
+const ImageList = ({ images, size }) => (
+  <div className='img-list'>
+    {images.map((image) => (
+      <ImageCard key={image.id} image={image} size={size} />
+    ))}
+  </div>
+);
 
 export default ImageList;

@@ -1,15 +1,67 @@
-/* This may be useful for styling the emoji grid */
 .img-list {
   display: grid;
-  /* creates a set number of cols (auto-fill) is the number of cols, can be custom */
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-
-  grid-gap: 0 10px;
-  /* Determines how tall each row will be */
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  column-gap: 18px;
   grid-auto-rows: 10px;
+  padding: 0 6px 6px 0;
 }
 
-.img-list img {
-  width: 250px;
-  grid-row-end: span 2;
+.img-card {
+  position: relative;
+  align-self: start;
+  overflow: hidden;
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+
+.img-card:hover {
+  transform: translate(-3px, -3px) rotate(-0.6deg);
+  box-shadow: var(--shadow-lg);
+}
+
+.img-card img {
+  display: block;
+  width: 100%;
+}
+
+.img-card-overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  background: var(--card);
+  border-top: var(--border);
+  transform: translateY(100%);
+  transition: transform 0.15s;
+}
+
+.img-card:hover .img-card-overlay,
+.img-card:focus-within .img-card-overlay {
+  transform: translateY(0);
+}
+
+@media (hover: none) {
+  .img-card-overlay {
+    transform: none;
+  }
+}
+
+.img-credit {
+  overflow: hidden;
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.img-credit:hover {
+  color: var(--text);
+  text-decoration: underline;
 }

@@ -1,13 +1,18 @@
-# Image Search
+# Placeholdr
 
 ## Description
 
-Image search app allows the user to search for images from the Unsplash API. The search bar at the top will send an API request via Axios to return the search results from the Unsplash image library. Images are displayed in a grid.
+A dashboard of placeholder content for filling blank CMS pages during development.
+
+- **Lorem ipsum:** generate a heading, a sentence, or 1–20 paragraphs. **Copy** puts the text on your clipboard and generates fresh text for the next copy.
+- **Random images:** a grid of random photos from the Unsplash API. Hover over an image and click the download button to save it at the size you choose (640px, 1280px, 1920px, or original). Filter by orientation (horizontal, vertical, or square). **Shuffle** loads a new set.
+- **Search:** search Unsplash for specific images when the random set doesn't fit.
 
 [🚀 https://image-search-rldev.netlify.app/](https://image-search-rldev.netlify.app/)
 
 ## Table of Contents
 
+- [Setup](#setup)
 - [Image](#image)
 - [Technologies](#technologies)
 - [Known-Bugs](#known-bugs)
@@ -15,6 +20,19 @@ Image search app allows the user to search for images from the Unsplash API. The
 - [License](#license)
 - [Contact](#contact)
 - [Links](#links)
+
+## Setup
+
+1. Create an app at [unsplash.com/developers](https://unsplash.com/developers) and copy its Access Key.
+2. Copy `.env.example` to `.env` and set `VITE_APP_UNSPLASH_API_KEY` to the Access Key.
+3. Install and run:
+
+   ```sh
+   yarn
+   yarn dev
+   ```
+
+Unsplash apps in demo mode are limited to 50 requests per hour. Each shuffle, search, and download uses one request.
 
 ## Technologies
 
@@ -31,14 +49,12 @@ Image search app allows the user to search for images from the Unsplash API. The
 
 ## Known-Bugs
 
-Search term does not yet clear on submit.
+None known.
 
 ## Next-Steps
 
-- Nav with branding
-- Search, clear buttons
+- Copy lorem ipsum as HTML (`<p>` tags)
 - Enlarge image on click
-- Download image
 
 ## License
 

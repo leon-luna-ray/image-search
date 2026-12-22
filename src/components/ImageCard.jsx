@@ -1,37 +1,44 @@
-import React from 'react';
+import React, { useRef, useState } from 'react';
+import { downloadImage } from '../lib/download';
 
-class ImageCard extends React.Component {
-  constructor(props) {
-    super(props);
-    // Initialize state goes inside the constructor!
-    this.state = { spans: 0 };
-    // Create a ref to access the DOM
-    this.imageRef = React.createRef();
-  }
+const ROW = 10;
+const GAP_ROWS = 2;
 
-  // Once the component has rendered, it will run this code, you can then invoke another method.
-  componentDidMount() {
-    // listen for load event, use setSpans as a callback
-    this.imageRef.current.addEventListener('load', this.setSpans);
-  }
+const ImageCard = ({ image, size }) => {
+  const cardRef = useRef(null);
+  const [spans, setSpans] = useState(0);
+  const [downloading, setDownloading] = useState(false);
 
-  setSpans = () => {
-    const height = this.imageRef.current.clientHeight;
-    // calculate the number of spans
-    const spans = Math.ceil(height / 10);
+  const onLoad = () => setSpans(Math.ceil(cardRef.current.offsetHeight / ROW) + GAP_ROWS);
 
-    // Set state to spans
-    this.setState({ spans: spans });
+  const onDownload = async () => {
+    setDownloading(true);
+    try {
+      await downloadImage(image, size);
+    } finally {
+      setDownloading(false);
+    }
   };
 
-  render() {
-    const { description, urls } = this.props.image;
-    return (
-      <div style={{ gridRowEnd: `span ${this.state.spans}` }}>
-        <img ref={this.imageRef} src={urls.regular} alt={description} />
+  return (
+    <div ref={cardRef} className='img-card' style={{ gridRowEnd: `span ${spans}` }}>
+      <img src={image.urls.small} alt={image.alt_description || ''} onLoad={onLoad} />
+      <div className='img-card-overlay'>
+        <a className='img-credit' href={image.user.links.html} target='_blank' rel='noreferrer'>
+          {image.user.name}
+        </a>
+        <button
+          type='button'
+          className='btn btn--icon btn--small btn--yellow'
+          onClick={onDownload}
+          disabled={downloading}
+          title='Download'
+        >
+          <i className={`${downloading ? 'spinner loading' : 'download'} icon`} />
+        </button>
       </div>
-    );
-  }
-}
+    </div>
+  );
+};
 
 export default ImageCard;
