@@ -23,19 +23,22 @@ const ImageCard = ({ image, size }) => {
   return (
     <div ref={cardRef} className='img-card' style={{ gridRowEnd: `span ${spans}` }}>
       <img src={image.urls.small} alt={image.alt_description || ''} onLoad={onLoad} />
+      <button
+        type='button'
+        className={`img-scrim ${downloading ? 'is-active' : ''}`}
+        onClick={onDownload}
+        disabled={downloading}
+        aria-label='Download image'
+      >
+        <span className='img-scrim-label'>
+          <i className={`${downloading ? 'spinner loading' : 'download'} icon`} />
+          {downloading ? 'Saving…' : 'Download'}
+        </span>
+      </button>
       <div className='img-card-overlay'>
         <a className='img-credit' href={image.user.links.html} target='_blank' rel='noreferrer'>
           {image.user.name}
         </a>
-        <button
-          type='button'
-          className='btn btn--icon btn--small btn--yellow'
-          onClick={onDownload}
-          disabled={downloading}
-          title='Download'
-        >
-          <i className={`${downloading ? 'spinner loading' : 'download'} icon`} />
-        </button>
       </div>
     </div>
   );
