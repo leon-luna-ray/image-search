@@ -307,3 +307,24 @@ select.field {
   box-shadow: var(--shadow);
   font-weight: 700;
 }
+
+.app-footer {
+  margin-top: 2.5rem;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.app-footer a {
+  padding: 0.1rem 0.45rem;
+  background: var(--yellow);
+  color: var(--on-accent);
+  border: var(--border);
+  border-radius: 6px;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.app-footer a:hover {
+  color: var(--on-accent);
+  background: var(--pink);
+}
