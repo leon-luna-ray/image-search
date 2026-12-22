@@ -29,6 +29,12 @@ const App = () => {
         <LoremPanel />
         <ImagePanel />
       </main>
+      <footer className='app-footer'>
+        © {new Date().getFullYear()}{' '}
+        <a href='https://www.rayluna.dev' target='_blank' rel='noreferrer'>
+          rayluna.dev
+        </a>
+      </footer>
     </div>
   );
 };
