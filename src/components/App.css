@@ -17,6 +17,8 @@
   --shadow-lg: 7px 7px 0 var(--ink);
   --font-display: 'Space Grotesk', system-ui, sans-serif;
   --font-body: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --theme-transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 }
 
 html[data-theme='dark'] {
@@ -34,6 +36,7 @@ html body {
   color: var(--text);
   font-family: var(--font-body);
   font-size: 15px;
+  transition: var(--theme-transition);
 }
 
 html body {
@@ -103,15 +106,52 @@ html body {
   border-radius: var(--radius);
   box-shadow: var(--shadow-lg);
   overflow: hidden;
+  transition: var(--theme-transition);
 }
 
 .panel-header {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 0.6rem;
+  width: 100%;
   padding: 0.7rem 1rem;
-  border-bottom: var(--border);
+  border: 0;
   color: var(--on-accent);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.panel-toggle.icon {
+  margin: 0;
+  transition: transform 0.3s var(--ease);
+}
+
+.panel.is-collapsed .panel-toggle {
+  transform: rotate(-90deg);
+}
+
+/* Animating grid rows 1fr -> 0fr collapses to the content's real height without measuring it */
+.panel-collapse {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 0.35s var(--ease);
+}
+
+.panel.is-collapsed .panel-collapse {
+  grid-template-rows: 0fr;
+}
+
+.panel-collapse-inner {
+  min-height: 0;
+  overflow: hidden;
 }
 
 .panel-header--pink {
@@ -133,6 +173,12 @@ html body {
 
 .panel-body {
   padding: 1rem;
+  border-top: var(--border);
+  transition: opacity 0.25s var(--ease);
+}
+
+.panel.is-collapsed .panel-body {
+  opacity: 0;
 }
 
 .badge {
@@ -173,7 +219,7 @@ html body {
   font-size: 1rem;
   font-weight: 700;
   cursor: pointer;
-  transition: transform 0.08s, box-shadow 0.08s;
+  transition: transform 0.08s, box-shadow 0.08s, var(--theme-transition);
 }
 
 .btn:hover {
@@ -242,6 +288,7 @@ html body {
   font: inherit;
   font-weight: 600;
   outline: none;
+  transition: box-shadow 0.15s, var(--theme-transition);
 }
 
 .field:focus {
@@ -295,6 +342,147 @@ select.field {
   font-size: 1rem;
   line-height: 1.65;
   white-space: pre-wrap;
+  transition: var(--theme-transition);
+}
+
+.lorem-text {
+  display: block;
+  animation: fade-in 0.35s var(--ease);
+}
+
+.alert {
+  animation: fade-up 0.3s var(--ease);
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+
+@media (max-width: 600px) {
+  .app {
+    padding: 0.9rem 0.75rem 2rem;
+  }
+
+  .app-header {
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .app-title {
+    font-size: 1.6rem;
+  }
+
+  .app-tag {
+    min-width: 0;
+    padding: 0.15rem 0.45rem;
+    overflow: hidden;
+    font-size: 0.65rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .app-theme {
+    flex-wrap: nowrap;
+    gap: 0.4rem;
+  }
+
+  .app-theme .btn {
+    width: 2.2rem;
+    height: 2.2rem;
+    padding: 0;
+    justify-content: center;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+
+  /* Buttons with a .btn-label go icon-only on small screens */
+  .btn-label {
+    display: none;
+  }
+
+  .btn:has(.btn-label) {
+    width: 2.6rem;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .panel-header {
+    padding: 0.6rem 0.85rem;
+  }
+
+  .panel-title {
+    font-size: 1.2rem;
+  }
+
+  .panel-body {
+    padding: 0.85rem;
+  }
+
+  .panel .controls {
+    gap: 0.5rem;
+  }
+
+  .panel .controls > .field {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-left: 0.6rem;
+  }
+
+  .panel .controls > .field--number {
+    flex: 0 0 3rem;
+    padding: 0;
+    text-align: center;
+  }
+
+  .panel .controls > .btn {
+    padding: 0 0.7rem;
+  }
+
+  /* Search + Shuffle share the first row, the two selects split the second */
+  .panel .controls > .search {
+    order: -2;
+    flex: 1 1 calc(100% - 3.1rem);
+  }
+
+  .panel .controls > .search ~ .btn {
+    order: -1;
+  }
+
+  .panel .controls > .search ~ .field {
+    flex-basis: calc(50% - 0.25rem);
+  }
+
+  .field {
+    font-size: 0.95rem;
+  }
+
+  select.field {
+    padding-right: 1.8rem;
+    background-position: calc(100% - 1rem) 50%, calc(100% - 0.65rem) 50%;
+  }
+
+  .lorem-preview {
+    max-height: 50vh;
+    padding: 0.85rem;
+    font-size: 0.95rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 .alert {

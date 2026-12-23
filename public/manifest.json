@@ -1,8 +1,8 @@
 {
-  "short_name": "Image Search",
-  "name": "Image Search",
+  "short_name": "Placeholdr",
+  "name": "Placeholdr",
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#000000",
+  "theme_color": "#ffd23f",
   "background_color": "#ffffff"
 }
