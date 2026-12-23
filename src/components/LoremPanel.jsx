@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { generate } from '../lib/lorem';
 import useStoredState from '../lib/useStoredState';
-import Panel from './Panel';
 
 const TYPES = [
   { label: 'Heading', value: 'heading' },
@@ -36,29 +35,32 @@ const LoremPanel = () => {
   };
 
   return (
-    <Panel title='Lorem Ipsum' color='pink' storageKey='lorem.open'>
-      <div className='controls'>
-        <select className='field' value={type} onChange={onTypeChange}>
-          {TYPES.map((t) => (
-            <option key={t.value} value={t.value}>{t.label}</option>
-          ))}
-        </select>
-        {type === 'paragraphs' && (
-          <input className='field field--number' type='number' min='1' max='20' value={count} onChange={onCountChange} aria-label='Paragraphs' />
-        )}
-        <button type='button' className={`btn ${copied ? 'btn--green' : 'btn--yellow'}`} onClick={onCopy}>
-          <i className={`${copied ? 'check' : 'copy outline'} icon`} />
-          {copied ? 'Copied!' : 'Copy'}
-        </button>
-        <button type='button' className='btn' onClick={() => regenerate()}>
-          <i className='redo icon' />
-          Regenerate
-        </button>
+    <section className='panel'>
+      <header className='panel-header panel-header--pink'>
+        <h2 className='panel-title'>Lorem Ipsum</h2>
+      </header>
+      <div className='panel-body'>
+        <div className='controls'>
+          <select className='field' value={type} onChange={onTypeChange}>
+            {TYPES.map((t) => (
+              <option key={t.value} value={t.value}>{t.label}</option>
+            ))}
+          </select>
+          {type === 'paragraphs' && (
+            <input className='field field--number' type='number' min='1' max='20' value={count} onChange={onCountChange} aria-label='Paragraphs' />
+          )}
+          <button type='button' className={`btn ${copied ? 'btn--green' : 'btn--yellow'}`} onClick={onCopy}>
+            <i className={`${copied ? 'check' : 'copy outline'} icon`} />
+            {copied ? 'Copied!' : 'Copy'}
+          </button>
+          <button type='button' className='btn' onClick={() => regenerate()}>
+            <i className='redo icon' />
+            Regenerate
+          </button>
+        </div>
+        <div className='lorem-preview'>{text}</div>
       </div>
-      <div className='lorem-preview'>
-        <span key={text} className='lorem-text'>{text}</span>
-      </div>
-    </Panel>
+    </section>
   );
 };
 
