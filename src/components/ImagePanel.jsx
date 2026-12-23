@@ -81,7 +81,7 @@ const ImagePanel = () => {
         </button>
       </div>
       {error && <div className='alert'>{error}</div>}
-      <ImageList images={images} size={size} />
+      <ImageList images={images} size={size} loading={loading} />
     </Panel>
   );
 };

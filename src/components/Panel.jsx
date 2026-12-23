@@ -16,9 +16,13 @@ const Panel = ({ title, color, storageKey, badge, children }) => {
           <h2 className='panel-title'>{title}</h2>
           {badge != null && <span className='badge'>{badge}</span>}
         </span>
-        <i className={`panel-toggle chevron ${open ? 'down' : 'right'} icon`} />
+        <i className='panel-toggle chevron down icon' />
       </button>
-      {open && <div className='panel-body'>{children}</div>}
+      <div className='panel-collapse' inert={!open}>
+        <div className='panel-collapse-inner'>
+          <div className='panel-body'>{children}</div>
+        </div>
+      </div>
     </section>
   );
 };

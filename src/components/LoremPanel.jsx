@@ -55,7 +55,9 @@ const LoremPanel = () => {
           Regenerate
         </button>
       </div>
-      <div className='lorem-preview'>{text}</div>
+      <div className='lorem-preview'>
+        <span key={text} className='lorem-text'>{text}</span>
+      </div>
     </Panel>
   );
 };

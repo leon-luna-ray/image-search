@@ -4,7 +4,7 @@ import { downloadImage } from '../lib/download';
 const ROW = 10;
 const GAP_ROWS = 2;
 
-const ImageCard = ({ image, size }) => {
+const ImageCard = ({ image, size, index }) => {
   const cardRef = useRef(null);
   const [spans, setSpans] = useState(0);
   const [downloading, setDownloading] = useState(false);
@@ -21,7 +21,11 @@ const ImageCard = ({ image, size }) => {
   };
 
   return (
-    <div ref={cardRef} className='img-card' style={{ gridRowEnd: `span ${spans}` }}>
+    <div
+      ref={cardRef}
+      className={`img-card ${spans ? 'is-loaded' : ''}`}
+      style={{ gridRowEnd: `span ${spans}`, '--i': index }}
+    >
       <img src={image.urls.small} alt={image.alt_description || ''} onLoad={onLoad} />
       <button
         type='button'
