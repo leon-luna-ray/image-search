@@ -25,7 +25,7 @@ A dashboard of placeholder content for filling blank CMS pages during developmen
 ## Setup
 
 1. Create an app at [unsplash.com/developers](https://unsplash.com/developers) and copy its Access Key.
-2. Copy `.env.example` to `.env` and set `VITE_APP_UNSPLASH_API_KEY` to the Access Key.
+2. Copy `.env.example` to `.env` and set `UNSPLASH_ACCESS_KEY` to the Access Key.
 3. Install and run:
 
    ```sh
