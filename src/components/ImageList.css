@@ -4,12 +4,6 @@
   column-gap: 18px;
   grid-auto-rows: 10px;
   padding: 0 6px 6px 0;
-  transition: opacity 0.25s ease;
-}
-
-.img-list.is-loading {
-  opacity: 0.35;
-  pointer-events: none;
 }
 
 .img-card {
@@ -20,78 +14,17 @@
   border-radius: var(--radius);
   background: var(--card);
   box-shadow: var(--shadow);
-  opacity: 0;
-  transition: transform 0.12s, box-shadow 0.12s, var(--theme-transition);
-}
-
-/* Uses `translate`, not `transform`, so the entrance doesn't fight the hover lift */
-.img-card.is-loaded {
-  animation: card-in 0.45s var(--ease) both;
-  animation-delay: min(calc(var(--i) * 30ms), 450ms);
-}
-
-@keyframes card-in {
-  from {
-    opacity: 0;
-    translate: 0 12px;
-  }
-  to {
-    opacity: 1;
-    translate: 0 0;
-  }
+  transition: transform 0.12s, box-shadow 0.12s;
 }
 
 .img-card:hover {
-  transform: translate(-3px, -3px);
+  transform: translate(-3px, -3px) rotate(-0.6deg);
   box-shadow: var(--shadow-lg);
 }
 
 .img-card img {
   display: block;
   width: 100%;
-}
-
-.img-scrim {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 0 2rem;
-  background: color-mix(in srgb, var(--yellow) 45%, transparent);
-  border: 0;
-  opacity: 0;
-  cursor: pointer;
-  transition: opacity 0.2s ease;
-}
-
-.img-card:hover .img-scrim,
-.img-scrim:focus-visible,
-.img-scrim.is-active {
-  opacity: 1;
-}
-
-.img-scrim:disabled {
-  cursor: progress;
-}
-
-.img-scrim-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.2rem;
-  padding: 0.35rem 0.75rem;
-  background: var(--yellow);
-  color: var(--on-accent);
-  border: var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  font-family: var(--font-display);
-  font-weight: 700;
-}
-
-.img-scrim:active .img-scrim-label {
-  transform: translate(3px, 3px);
-  box-shadow: 1px 1px 0 var(--ink);
 }
 
 .img-card-overlay {
@@ -105,8 +38,7 @@
   background: var(--card);
   border-top: var(--border);
   transform: translateY(100%);
-  transition: transform 0.2s var(--ease);
-  z-index: 1;
+  transition: transform 0.15s;
 }
 
 .img-card:hover .img-card-overlay,

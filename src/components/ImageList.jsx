@@ -2,10 +2,10 @@ import React from 'react';
 import ImageCard from './ImageCard';
 import './ImageList.css';
 
-const ImageList = ({ images, size, loading }) => (
-  <div className={`img-list ${loading ? 'is-loading' : ''}`}>
-    {images.map((image, index) => (
-      <ImageCard key={image.id} image={image} size={size} index={index} />
+const ImageList = ({ images, size }) => (
+  <div className='img-list'>
+    {images.map((image) => (
+      <ImageCard key={image.id} image={image} size={size} />
     ))}
   </div>
 );
