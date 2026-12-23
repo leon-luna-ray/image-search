@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-const SearchBar = ({ onSubmit }) => {
+const SearchBar = ({ onSubmit, placeholder = 'Search Unsplash…' }) => {
   const [term, setTerm] = useState('');
 
   const onFormSubmit = (e) => {
@@ -14,7 +14,7 @@ const SearchBar = ({ onSubmit }) => {
       <input
         className='field'
         type='text'
-        placeholder='Search Unsplash…'
+        placeholder={placeholder}
         value={term}
         onChange={(e) => setTerm(e.target.value)}
       />

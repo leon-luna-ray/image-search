@@ -33,6 +33,17 @@ A dashboard of placeholder content for filling blank CMS pages during developmen
    yarn dev
    ```
 
+### Deploy (Cloudflare Workers)
+
+Requires Node 22.19+ (`nvm use` reads `.nvmrc`). The Unsplash key is baked in at build time from `.env`.
+
+```sh
+npx wrangler login
+yarn deploy
+```
+
+`yarn preview` builds and serves the Worker locally.
+
 Unsplash apps in demo mode are limited to 50 requests per hour. Each shuffle, search, and download uses one request.
 
 ## Technologies

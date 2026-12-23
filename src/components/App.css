@@ -138,6 +138,10 @@ html body {
   background: var(--cyan);
 }
 
+.panel-header--lilac {
+  background: var(--lilac);
+}
+
 .panel-title {
   margin: 0;
   font-family: var(--font-display);
@@ -149,6 +153,17 @@ html body {
 
 .panel-body {
   padding: 1rem;
+}
+
+.panel-note {
+  margin: 0.5rem 0 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.panel-note a {
+  color: var(--text);
+  text-decoration: underline;
 }
 
 .badge {
