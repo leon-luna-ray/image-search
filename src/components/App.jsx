@@ -1,10 +1,12 @@
 import React from 'react';
+import useLenis from '../lib/useLenis';
 import useTheme from '../lib/useTheme';
 import ImagePanel from './ImagePanel';
 import LoremPanel from './LoremPanel';
 import './App.css';
 
 const App = () => {
+  useLenis();
   const { theme, isManual, toggle, resetToSystem } = useTheme();
 
   return (
