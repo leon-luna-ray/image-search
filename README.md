@@ -5,8 +5,9 @@
 A dashboard of placeholder content for filling blank CMS pages during development.
 
 - **Lorem ipsum:** generate a heading, a sentence, or 1–20 paragraphs. **Copy** puts the text on your clipboard and generates fresh text for the next copy.
-- **Random images:** a grid of random photos from the Unsplash API. Hover over an image and click the download button to save it at the size you choose (640px, 1280px, 1920px, or original). Filter by orientation (horizontal, vertical, or square). **Shuffle** loads a new set.
+- **Images:** a grid of random photos from the Unsplash API. Hover over an image and click the download button to save it at the size you choose (640px, 1280px, 1920px, or original). Filter by orientation (horizontal, vertical, or square). **Shuffle** loads a new set.
 - **Search:** search Unsplash for specific images when the random set doesn't fit.
+- **Collapsible panels:** click a panel header to collapse or expand it. The state is remembered across reloads.
 
 [🚀 https://image-search-rldev.netlify.app/](https://image-search-rldev.netlify.app/)
 

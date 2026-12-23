@@ -1,0 +1,26 @@
+import React from 'react';
+import useStoredState from '../lib/useStoredState';
+
+const Panel = ({ title, color, storageKey, badge, children }) => {
+  const [open, setOpen] = useStoredState(storageKey, true);
+
+  return (
+    <section className={`panel ${open ? '' : 'is-collapsed'}`}>
+      <button
+        type='button'
+        className={`panel-header panel-header--${color}`}
+        onClick={() => setOpen(!open)}
+        aria-expanded={open}
+      >
+        <span className='panel-heading'>
+          <h2 className='panel-title'>{title}</h2>
+          {badge != null && <span className='badge'>{badge}</span>}
+        </span>
+        <i className={`panel-toggle chevron ${open ? 'down' : 'right'} icon`} />
+      </button>
+      {open && <div className='panel-body'>{children}</div>}
+    </section>
+  );
+};
+
+export default Panel;
