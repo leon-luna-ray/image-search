@@ -1,15 +1,9 @@
-import React, { useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { downloadImage } from '../lib/download';
 
-const ROW = 10;
-const GAP_ROWS = 2;
-
-const ImageCard = ({ image, size }) => {
-  const cardRef = useRef(null);
-  const [spans, setSpans] = useState(0);
+const ImageCard = ({ image, size, index }) => {
+  const [loaded, setLoaded] = useState(false);
   const [downloading, setDownloading] = useState(false);
-
-  const onLoad = () => setSpans(Math.ceil(cardRef.current.offsetHeight / ROW) + GAP_ROWS);
 
   const onDownload = async () => {
     setDownloading(true);
@@ -21,21 +15,29 @@ const ImageCard = ({ image, size }) => {
   };
 
   return (
-    <div ref={cardRef} className='img-card' style={{ gridRowEnd: `span ${spans}` }}>
-      <img src={image.urls.small} alt={image.alt_description || ''} onLoad={onLoad} />
+    <div className={`img-card ${loaded ? 'is-loaded' : ''}`} style={{ '--i': index }}>
+      <img
+        src={image.urls.small}
+        alt={image.alt_description || ''}
+        style={{ aspectRatio: `${image.width} / ${image.height}` }}
+        onLoad={() => setLoaded(true)}
+      />
+      <button
+        type='button'
+        className={`img-scrim ${downloading ? 'is-active' : ''}`}
+        onClick={onDownload}
+        disabled={downloading}
+        aria-label='Download image'
+      >
+        <span className='img-scrim-label'>
+          <i className={`${downloading ? 'spinner loading' : 'download'} icon`} />
+          {downloading ? 'Saving…' : 'Download'}
+        </span>
+      </button>
       <div className='img-card-overlay'>
         <a className='img-credit' href={image.user.links.html} target='_blank' rel='noreferrer'>
           {image.user.name}
         </a>
-        <button
-          type='button'
-          className='btn btn--icon btn--small btn--yellow'
-          onClick={onDownload}
-          disabled={downloading}
-          title='Download'
-        >
-          <i className={`${downloading ? 'spinner loading' : 'download'} icon`} />
-        </button>
       </div>
     </div>
   );

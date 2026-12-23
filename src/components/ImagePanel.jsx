@@ -3,6 +3,7 @@ import unsplash from '../api/unsplash';
 import { SIZES } from '../lib/download';
 import useStoredState from '../lib/useStoredState';
 import ImageList from './ImageList';
+import Panel from './Panel';
 import SearchBar from './SearchBar';
 
 const COUNT = 24;
@@ -56,33 +57,32 @@ const ImagePanel = () => {
   useEffect(loadRandom, []);
 
   return (
-    <section className='panel'>
-      <header className='panel-header panel-header--cyan'>
-        <h2 className='panel-title'>{query ? `Images: “${query}”` : 'Random Images'}</h2>
-        {images.length > 0 && <span className='badge'>{images.length}</span>}
-      </header>
-      <div className='panel-body'>
-        <div className='controls'>
-          <SearchBar onSubmit={search} />
-          <select className='field' value={orientation} onChange={onOrientationChange}>
-            {ORIENTATIONS.map((o) => (
-              <option key={o.value} value={o.value}>{o.label}</option>
-            ))}
-          </select>
-          <select className='field' value={size} onChange={(e) => setSize(e.target.value === 'full' ? 'full' : Number(e.target.value))}>
-            {SIZES.map((s) => (
-              <option key={s.value} value={s.value}>{s.label}</option>
-            ))}
-          </select>
-          <button type='button' className='btn btn--yellow' onClick={loadRandom} disabled={loading}>
-            <i className={`${loading ? 'spinner loading' : 'random'} icon`} />
-            Shuffle
-          </button>
-        </div>
-        {error && <div className='alert'>{error}</div>}
-        <ImageList images={images} size={size} />
+    <Panel
+      title={query ? `Images: “${query}”` : 'Images'}
+      color='cyan'
+      storageKey='images.open'
+      badge={images.length || null}
+    >
+      <div className='controls'>
+        <SearchBar onSubmit={search} />
+        <select className='field' value={orientation} onChange={onOrientationChange}>
+          {ORIENTATIONS.map((o) => (
+            <option key={o.value} value={o.value}>{o.label}</option>
+          ))}
+        </select>
+        <select className='field' value={size} onChange={(e) => setSize(e.target.value === 'full' ? 'full' : Number(e.target.value))}>
+          {SIZES.map((s) => (
+            <option key={s.value} value={s.value}>{s.label}</option>
+          ))}
+        </select>
+        <button type='button' className='btn btn--yellow' onClick={loadRandom} disabled={loading} title='Shuffle'>
+          <i className={`${loading ? 'spinner loading' : 'random'} icon`} />
+          <span className='btn-label'>Shuffle</span>
+        </button>
       </div>
-    </section>
+      {error && <div className='alert'>{error}</div>}
+      <ImageList images={images} size={size} loading={loading} />
+    </Panel>
   );
 };
 

@@ -16,8 +16,8 @@ const App = () => {
         <span className='app-tag'>dummy data, done fast</span>
         <div className='controls app-theme'>
           {isManual && (
-            <button type='button' className='btn btn--small' onClick={resetToSystem}>
-              Use system
+            <button type='button' className='btn btn--icon' onClick={resetToSystem} title='Use system theme' aria-label='Use system theme'>
+              <i className='desktop icon' />
             </button>
           )}
           <button type='button' className='btn btn--icon btn--lilac' onClick={toggle} title='Toggle dark mode'>
