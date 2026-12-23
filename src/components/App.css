@@ -17,6 +17,8 @@
   --shadow-lg: 7px 7px 0 var(--ink);
   --font-display: 'Space Grotesk', system-ui, sans-serif;
   --font-body: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --theme-transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 }
 
 html[data-theme='dark'] {
@@ -34,6 +36,7 @@ html body {
   color: var(--text);
   font-family: var(--font-body);
   font-size: 15px;
+  transition: var(--theme-transition);
 }
 
 html body {
@@ -103,15 +106,52 @@ html body {
   border-radius: var(--radius);
   box-shadow: var(--shadow-lg);
   overflow: hidden;
+  transition: var(--theme-transition);
 }
 
 .panel-header {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 0.6rem;
+  width: 100%;
   padding: 0.7rem 1rem;
-  border-bottom: var(--border);
+  border: 0;
   color: var(--on-accent);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.panel-toggle.icon {
+  margin: 0;
+  transition: transform 0.3s var(--ease);
+}
+
+.panel.is-collapsed .panel-toggle {
+  transform: rotate(-90deg);
+}
+
+/* Animating grid rows 1fr -> 0fr collapses to the content's real height without measuring it */
+.panel-collapse {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 0.35s var(--ease);
+}
+
+.panel.is-collapsed .panel-collapse {
+  grid-template-rows: 0fr;
+}
+
+.panel-collapse-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
 }
 
 .panel-header--pink {
@@ -120,6 +160,10 @@ html body {
 
 .panel-header--cyan {
   background: var(--cyan);
+}
+
+.panel-header--lilac {
+  background: var(--lilac);
 }
 
 .panel-title {
@@ -133,6 +177,23 @@ html body {
 
 .panel-body {
   padding: 1rem;
+  border-top: var(--border);
+  transition: opacity 0.25s var(--ease);
+}
+
+.panel.is-collapsed .panel-body {
+  opacity: 0;
+}
+
+.panel-note {
+  margin: 0.5rem 0 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.panel-note a {
+  color: var(--text);
+  text-decoration: underline;
 }
 
 .badge {
@@ -173,7 +234,7 @@ html body {
   font-size: 1rem;
   font-weight: 700;
   cursor: pointer;
-  transition: transform 0.08s, box-shadow 0.08s;
+  transition: transform 0.08s, box-shadow 0.08s, var(--theme-transition);
 }
 
 .btn:hover {
@@ -242,6 +303,7 @@ html body {
   font: inherit;
   font-weight: 600;
   outline: none;
+  transition: box-shadow 0.15s, var(--theme-transition);
 }
 
 .field:focus {
@@ -295,6 +357,37 @@ select.field {
   font-size: 1rem;
   line-height: 1.65;
   white-space: pre-wrap;
+  transition: var(--theme-transition);
+}
+
+.lorem-text {
+  display: block;
+  animation: fade-in 0.35s var(--ease);
+}
+
+.alert {
+  animation: fade-up 0.3s var(--ease);
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 .alert {
