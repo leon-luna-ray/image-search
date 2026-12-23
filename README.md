@@ -9,23 +9,23 @@ A dashboard of placeholder content for filling blank CMS pages during developmen
 - **Search:** search Unsplash for specific images when the random set doesn't fit.
 - **Collapsible panels:** click a panel header to collapse or expand it. The state is remembered across reloads.
 
-[🚀 https://image-search-rldev.netlify.app/](https://image-search-rldev.netlify.app/)
+[🚀 https://placeholdr.leon-luna-ray.workers.dev/](https://placeholdr.leon-luna-ray.workers.dev/)
 
 ## Table of Contents
 
-- [Setup](#setup)
-- [Image](#image)
-- [Technologies](#technologies)
-- [Known-Bugs](#known-bugs)
-- [Next-Steps](#next-steps)
-- [License](#license)
-- [Contact](#contact)
-- [Links](#links)
+- [Placeholdr](#placeholdr)
+  - [Description](#description)
+  - [Table of Contents](#table-of-contents)
+  - [Setup](#setup)
+  - [Technologies](#technologies)
+  - [Image](#image)
+  - [License](#license)
+  - [Contact](#contact)
 
 ## Setup
 
 1. Create an app at [unsplash.com/developers](https://unsplash.com/developers) and copy its Access Key.
-2. Copy `.env.example` to `.env` and set `VITE_APP_UNSPLASH_API_KEY` to the Access Key.
+2. Copy `.env.example` to `.env` and set `UNSPLASH_ACCESS_KEY` to the Access Key.
 3. Install and run:
 
    ```sh
@@ -33,40 +33,18 @@ A dashboard of placeholder content for filling blank CMS pages during developmen
    yarn dev
    ```
 
-### Deploy (Cloudflare Workers)
-
-Requires Node 22.19+ (`nvm use` reads `.nvmrc`). The Unsplash key is baked in at build time from `.env`.
-
-```sh
-npx wrangler login
-yarn deploy
-```
-
-`yarn preview` builds and serves the Worker locally.
-
-Unsplash apps in demo mode are limited to 50 requests per hour. Each shuffle, search, and download uses one request.
 
 ## Technologies
 
 - React.js
 - Vite.js
 - JavaScript
-- HTML
-- CSS
-- Semantic UI
+- HTML5
+- CSS3
 
 ## Image
 
-![Image search screen with plants](./public/assets/img/image-search.png)
-
-## Known-Bugs
-
-None known.
-
-## Next-Steps
-
-- Copy lorem ipsum as HTML (`<p>` tags)
-- Enlarge image on click
+![Image search screen with plants](./public/assets/img/placeholdr.png)
 
 ## License
 
@@ -82,8 +60,3 @@ If you have any questions about the repo, open an issue or contact me directly a
 - E-Mail: leon.luna.ray@gmail.com
 - GitHub: [leon-luna-ray](https://github.com/leon-luna-ray)
 
-## Links
-
-- [Deployed Project](https://image-search-rldev.netlify.app/)
-
-- [Project Repository](https://github.com/leon-luna-ray/image-search)
