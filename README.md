@@ -46,7 +46,7 @@ A dashboard of placeholder content for filling blank CMS pages during developmen
 
 ## Image
 
-![Image search screen with plants](./public/assets/img/placeholdr.png)
+![Image search screen with plants](./public/assets/img/placeholdr-img.png)
 
 ## License
 
