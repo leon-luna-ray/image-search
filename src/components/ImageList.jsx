@@ -1,6 +1,6 @@
 import React from 'react';
-import ImageCard from './ImageCard';
-import './ImageList.css';
+import ImageCard from '@/components/ImageCard';
+import '@/components/ImageList.css';
 
 const ImageList = ({ images, size, loading }) => (
   <div className={`img-list ${loading ? 'is-loading' : ''}`}>

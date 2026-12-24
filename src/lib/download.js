@@ -1,4 +1,4 @@
-import unsplash from '../api/unsplash';
+import unsplash from '@/api/unsplash';
 
 export const SIZES = [
   { label: 'Small (640px)', value: 640 },

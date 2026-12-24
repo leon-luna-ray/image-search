@@ -31,8 +31,8 @@ A dashboard of placeholder content for filling blank CMS pages during developmen
 3. Install and run:
 
    ```sh
-   yarn
-   yarn dev
+   pnpm install
+   pnpm dev
    ```
 
 

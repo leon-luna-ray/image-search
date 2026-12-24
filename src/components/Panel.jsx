@@ -1,5 +1,5 @@
 import React from 'react';
-import useStoredState from '../lib/useStoredState';
+import useStoredState from '@/lib/useStoredState';
 
 const Panel = ({ title, color, storageKey, badge, children }) => {
   const [open, setOpen] = useStoredState(storageKey, true);
