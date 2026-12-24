@@ -46,7 +46,7 @@ A dashboard of placeholder content for filling blank CMS pages during developmen
 
 ## Image
 
-![Image search screen with plants](./public/assets/img/placeholdr.png)
+![Image search screen with plants](./public/assets/img/placeholdr-img.png)
 
 ## License
 
@@ -56,8 +56,6 @@ This project is licensed under the [MIT](https://opensource.org/licenses/MIT) li
 ## Contact
 
 Author: Ray Luna
-
-If you have any questions about the repo, open an issue or contact me directly at:
 
 - E-Mail: leon.luna.ray@gmail.com
 - GitHub: [leon-luna-ray](https://github.com/leon-luna-ray)
