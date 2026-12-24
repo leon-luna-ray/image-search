@@ -11,6 +11,8 @@ A dashboard of placeholder content for filling blank CMS pages during developmen
 
 [🚀 https://placeholdr.leon-luna-ray.workers.dev/](https://placeholdr.leon-luna-ray.workers.dev/)
 
+![Deploy](https://github.com/leon-luna-ray/placeholdr/actions/workflows/deploy.yml/badge.svg?branch=main)
+
 ## Table of Contents
 
 - [Placeholdr](#placeholdr)
