@@ -6,7 +6,7 @@ import LoremPanel from './LoremPanel';
 import './App.css';
 
 const App = () => {
-  useLenis();
+  // useLenis();
   const { theme, isManual, toggle, resetToSystem } = useTheme();
 
   return (
