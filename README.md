@@ -9,7 +9,7 @@ A dashboard of placeholder content for filling blank CMS pages during developmen
 - **Search:** search Unsplash for specific images when the random set doesn't fit.
 - **Collapsible panels:** click a panel header to collapse or expand it. The state is remembered across reloads.
 
-[🚀 https://placeholdr.leon-luna-ray.workers.dev/](https://placeholdr.leon-luna-ray.workers.dev/)
+[🚀 https://placeholdr.rayluna.dev/](https://placeholdr.rayluna.dev/)
 
 ![Deploy](https://github.com/leon-luna-ray/placeholdr/actions/workflows/deploy.yml/badge.svg?branch=main)
 
