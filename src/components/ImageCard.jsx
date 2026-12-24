@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { downloadImage } from '../lib/download';
+import { downloadImage } from '@/lib/download';
 
 const ImageCard = ({ image, size, index }) => {
   const [loaded, setLoaded] = useState(false);

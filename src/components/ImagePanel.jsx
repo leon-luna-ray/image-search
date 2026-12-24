@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import unsplash from '../api/unsplash';
-import { SIZES } from '../lib/download';
-import useStoredState from '../lib/useStoredState';
-import ImageList from './ImageList';
-import Panel from './Panel';
-import SearchBar from './SearchBar';
+import unsplash from '@/api/unsplash';
+import { SIZES } from '@/lib/download';
+import useStoredState from '@/lib/useStoredState';
+import ImageList from '@/components/ImageList';
+import Panel from '@/components/Panel';
+import SearchBar from '@/components/SearchBar';
 
 const COUNT = 24;
 

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { generate } from '../lib/lorem';
-import useStoredState from '../lib/useStoredState';
-import Panel from './Panel';
+import { generate } from '@/lib/lorem';
+import useStoredState from '@/lib/useStoredState';
+import Panel from '@/components/Panel';
 
 const TYPES = [
   { label: 'Heading', value: 'heading' },
