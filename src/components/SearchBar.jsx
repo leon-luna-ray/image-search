@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import Icon from '@/components/Icon';
 
 const SearchBar = ({ onSubmit }) => {
   const [term, setTerm] = useState('');
@@ -10,7 +11,7 @@ const SearchBar = ({ onSubmit }) => {
 
   return (
     <form className='search' onSubmit={onFormSubmit}>
-      <i className='search icon' />
+      <Icon name='search' />
       <input
         className='field'
         type='text'

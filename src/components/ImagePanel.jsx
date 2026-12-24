@@ -2,11 +2,17 @@ import React, { useEffect, useState } from 'react';
 import unsplash from '@/api/unsplash';
 import { SIZES } from '@/lib/download';
 import useStoredState from '@/lib/useStoredState';
+import Icon from '@/components/Icon';
 import ImageList from '@/components/ImageList';
 import Panel from '@/components/Panel';
 import SearchBar from '@/components/SearchBar';
 
 const COUNT = 24;
+
+const ERRORS = {
+  403: 'Unsplash rate limit reached, try again later.',
+  429: 'Too many requests, try again in a minute.',
+};
 
 const ORIENTATIONS = [
   { label: 'Any orientation', value: '' },
@@ -29,7 +35,7 @@ const ImagePanel = () => {
     try {
       setImages(await request());
     } catch (err) {
-      setError(err.response?.status === 403 ? 'Unsplash rate limit reached, try again later.' : err.message);
+      setError(ERRORS[err.response?.status] || err.message);
     } finally {
       setLoading(false);
     }
@@ -76,7 +82,7 @@ const ImagePanel = () => {
           ))}
         </select>
         <button type='button' className='btn btn--yellow' onClick={loadRandom} disabled={loading} title='Shuffle'>
-          <i className={`${loading ? 'spinner loading' : 'random'} icon`} />
+          <Icon name={loading ? 'spinner' : 'random'} spin={loading} />
           <span className='btn-label'>Shuffle</span>
         </button>
       </div>

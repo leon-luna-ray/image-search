@@ -30,6 +30,50 @@ html[data-theme='dark'] {
   --ink: #f5f5f0;
 }
 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  overflow-x: hidden;
+  line-height: 1.4285em;
+}
+
+h2 {
+  line-height: 1.2857;
+}
+
+a {
+  text-decoration: none;
+}
+
+button,
+input,
+select {
+  margin: 0;
+  line-height: 1.15;
+}
+
+.icon {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 1.18em;
+  height: 1em;
+  margin: 0 0.25rem 0 0;
+}
+
+.icon.is-spinning {
+  animation: icon-spin 2s linear infinite;
+}
+
+@keyframes icon-spin {
+  to { transform: rotate(360deg); }
+}
+
 html,
 html body {
   background: var(--bg);

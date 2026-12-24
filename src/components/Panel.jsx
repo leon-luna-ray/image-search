@@ -1,5 +1,6 @@
 import React from 'react';
 import useStoredState from '@/lib/useStoredState';
+import Icon from '@/components/Icon';
 
 const Panel = ({ title, color, storageKey, badge, children }) => {
   const [open, setOpen] = useStoredState(storageKey, true);
@@ -16,7 +17,7 @@ const Panel = ({ title, color, storageKey, badge, children }) => {
           <h2 className='panel-title'>{title}</h2>
           {badge != null && <span className='badge'>{badge}</span>}
         </span>
-        <i className='panel-toggle chevron down icon' />
+        <Icon name='chevron-down' className='panel-toggle' />
       </button>
       <div className='panel-collapse' inert={!open}>
         <div className='panel-collapse-inner'>

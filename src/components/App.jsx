@@ -1,12 +1,11 @@
 import React from 'react';
-// import useLenis from '@/lib/useLenis';
 import useTheme from '@/lib/useTheme';
+import Icon from '@/components/Icon';
 import ImagePanel from '@/components/ImagePanel';
 import LoremPanel from '@/components/LoremPanel';
 import '@/components/App.css';
 
 const App = () => {
-  // useLenis();
   const { theme, isManual, toggle, resetToSystem } = useTheme();
 
   return (
@@ -19,11 +18,11 @@ const App = () => {
         <div className='controls app-theme'>
           {isManual && (
             <button type='button' className='btn btn--icon' onClick={resetToSystem} title='Use system theme' aria-label='Use system theme'>
-              <i className='desktop icon' />
+              <Icon name='desktop' />
             </button>
           )}
           <button type='button' className='btn btn--icon btn--lilac' onClick={toggle} title='Toggle dark mode'>
-            <i className={`${theme === 'dark' ? 'sun' : 'moon'} icon`} />
+            <Icon name={theme === 'dark' ? 'sun' : 'moon'} />
           </button>
         </div>
       </header>
