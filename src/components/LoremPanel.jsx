@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { generate } from '@/lib/lorem';
 import useStoredState from '@/lib/useStoredState';
+import Icon from '@/components/Icon';
 import Panel from '@/components/Panel';
 
 const TYPES = [
@@ -47,11 +48,11 @@ const LoremPanel = () => {
           <input className='field field--number' type='number' min='1' max='20' value={count} onChange={onCountChange} aria-label='Paragraphs' />
         )}
         <button type='button' className={`btn ${copied ? 'btn--green' : 'btn--yellow'}`} onClick={onCopy}>
-          <i className={`${copied ? 'check' : 'copy outline'} icon`} />
+          <Icon name={copied ? 'check' : 'copy'} />
           {copied ? 'Copied!' : 'Copy'}
         </button>
         <button type='button' className='btn' onClick={() => regenerate()} title='Regenerate'>
-          <i className='redo icon' />
+          <Icon name='redo' />
           <span className='btn-label'>Regenerate</span>
         </button>
       </div>
