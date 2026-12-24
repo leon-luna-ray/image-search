@@ -46,7 +46,6 @@ This project is licensed under the [MIT](https://opensource.org/licenses/MIT) li
 - Live site: [https://placeholdr.rayluna.dev/](https://placeholdr.rayluna.dev/)
 - Backup: [https://placeholdr.leon-luna-ray.workers.dev/](https://placeholdr.leon-luna-ray.workers.dev/)
 - Repo: [https://github.com/leon-luna-ray/placeholdr](https://github.com/leon-luna-ray/placeholdr)
-- Portfolio: [https://www.rayluna.dev/](https://www.rayluna.dev/)
 
 ## Contact
 
@@ -54,3 +53,4 @@ Author: Ray Luna
 
 - E-Mail: leon.luna.ray@gmail.com
 - GitHub: [leon-luna-ray](https://github.com/leon-luna-ray)
+- Website: [https://www.rayluna.dev/](https://www.rayluna.dev/)
