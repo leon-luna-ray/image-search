@@ -71,7 +71,7 @@
   opacity: 1;
 }
 
-.img-scrim:disabled {
+.img-scrim[aria-disabled='true'] {
   cursor: progress;
 }
 

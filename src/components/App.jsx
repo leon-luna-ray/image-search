@@ -21,7 +21,7 @@ const App = () => {
               <Icon name='desktop' />
             </button>
           )}
-          <button type='button' className='btn btn--icon btn--lilac' onClick={toggle} title='Toggle dark mode'>
+          <button type='button' className='btn btn--icon btn--lilac' onClick={toggle} title='Toggle dark mode' aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}>
             <Icon name={theme === 'dark' ? 'sun' : 'moon'} />
           </button>
         </div>
@@ -33,7 +33,7 @@ const App = () => {
       <footer className='app-footer'>
         © {new Date().getFullYear()}{' '}
         <a href='https://www.rayluna.dev' target='_blank' rel='noreferrer'>
-          rayluna.dev
+          rayluna.dev<span className='sr-only'> (opens in new tab)</span>
         </a>
       </footer>
     </div>

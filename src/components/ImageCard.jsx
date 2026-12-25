@@ -11,6 +11,7 @@ const ImageCard = ({ image, size, index }) => {
   const [failed, setFailed] = useState(false);
 
   const onDownload = async () => {
+    if (downloading) return;
     setDownloading(true);
     setFailed(false);
     try {
@@ -22,29 +23,33 @@ const ImageCard = ({ image, size, index }) => {
     }
   };
 
+  const alt = image.alt_description || `Photo by ${image.user.name}`;
   const label = failed ? 'Failed, retry' : 'Download';
+  const action = failed ? 'Download failed, retry' : 'Download';
 
   return (
     <div className={`img-card ${loaded ? 'is-loaded' : ''}`} style={{ '--i': index }}>
       <img
         src={image.urls.small}
         loading='lazy'
-        alt={image.alt_description || ''}
+        alt={alt}
         style={{ aspectRatio: `${image.width} / ${image.height}` }}
         onLoad={() => setLoaded(true)}
+        onError={() => setLoaded(true)}
       />
       <button
         type='button'
         className={`img-scrim ${downloading || failed ? 'is-active' : ''}`}
         onClick={onDownload}
-        disabled={downloading}
-        aria-label={failed ? 'Download failed, retry' : 'Download image'}
+        aria-disabled={downloading}
+        aria-label={`${downloading ? 'Saving…' : action}: ${alt}`}
       >
         <span className='img-scrim-label'>
           <Icon name={downloading ? 'spinner' : 'download'} spin={downloading} />
           {downloading ? 'Saving…' : label}
         </span>
       </button>
+      <span className='sr-only' role='status'>{failed && 'Download failed'}</span>
       <div className='img-card-overlay'>
         <a className='img-credit' href={`${image.user.links.html}${REFERRAL}`} target='_blank' rel='noreferrer'>
           {image.user.name}
