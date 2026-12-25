@@ -7,7 +7,7 @@ A dashboard of placeholder content for filling blank CMS pages during developmen
 
 [🚀 https://placeholdr.rayluna.app/](https://placeholdr.rayluna.app/)
 
-![Placeholdr dashboard](./public/assets/img/placeholdr-img.png)
+![Placeholdr dashboard](./docs/images/placeholdr-img.png)
 
 ## Features
 
