@@ -10,11 +10,12 @@ const SearchBar = ({ onSubmit }) => {
   };
 
   return (
-    <form className='search' onSubmit={onFormSubmit}>
+    <form className='search' role='search' onSubmit={onFormSubmit}>
       <Icon name='search' />
       <input
         className='field'
-        type='text'
+        type='search'
+        aria-label='Search Unsplash'
         placeholder='Search Unsplash…'
         value={term}
         onChange={(e) => setTerm(e.target.value)}

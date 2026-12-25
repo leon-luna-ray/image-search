@@ -39,13 +39,13 @@ const LoremPanel = () => {
   return (
     <Panel title='Lorem Ipsum' color='pink' storageKey='lorem.open'>
       <div className='controls'>
-        <select className='field' value={type} onChange={onTypeChange}>
+        <select className='field' value={type} onChange={onTypeChange} aria-label='Text type'>
           {TYPES.map((t) => (
             <option key={t.value} value={t.value}>{t.label}</option>
           ))}
         </select>
         {type === 'paragraphs' && (
-          <input className='field field--number' type='number' min='1' max='20' value={count} onChange={onCountChange} aria-label='Paragraphs' />
+          <input className='field field--number' type='number' min='1' max='20' value={count} onChange={onCountChange} aria-label='Number of paragraphs' />
         )}
         <button type='button' className={`btn ${copied ? 'btn--green' : 'btn--yellow'}`} onClick={onCopy}>
           <Icon name={copied ? 'check' : 'copy'} />
@@ -56,8 +56,9 @@ const LoremPanel = () => {
           <span className='btn-label'>Regenerate</span>
         </button>
       </div>
-      <div className='lorem-preview'>
-        <span key={text} className='lorem-text'>{text}</span>
+      <span className='sr-only' role='status'>{copied ? 'Copied to clipboard' : ''}</span>
+      <div className='lorem-preview' role='region' aria-label='Generated text' tabIndex={0}>
+        <span key={text} className='lorem-text' lang='la'>{text}</span>
       </div>
     </Panel>
   );
