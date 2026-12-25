@@ -1,7 +1,10 @@
 # Placeholdr
 
 [![Deploy](https://github.com/leon-luna-ray/placeholdr/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/leon-luna-ray/placeholdr/actions/workflows/deploy.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Website](https://img.shields.io/website?url=https%3A%2F%2Fplaceholdr.rayluna.app&label=website)](https://placeholdr.rayluna.app/)
+[![Last commit](https://img.shields.io/github/last-commit/leon-luna-ray/placeholdr/main)](https://github.com/leon-luna-ray/placeholdr/commits/main)
+[![Node version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fleon-luna-ray%2Fplaceholdr%2Fmain%2Fpackage.json&query=%24.engines.node&label=node&color=339933)](./package.json)
+[![License: MIT](https://img.shields.io/badge/license-MIT-yellow)](https://opensource.org/licenses/MIT)
 
 A dashboard of placeholder content for filling blank CMS pages during development.
 
@@ -45,12 +48,12 @@ This project is licensed under the [MIT](https://opensource.org/licenses/MIT) li
 
 - Live site: [https://placeholdr.rayluna.app/](https://placeholdr.rayluna.app/)
 - Backup: [https://placeholdr.leon-luna-ray.workers.dev/](https://placeholdr.leon-luna-ray.workers.dev/)
-- Repo: [https://github.com/leon-luna-ray/placeholdr](https://github.com/leon-luna-ray/placeholdr)
+- Repo: [https://github.com/leon-luna-ray/placeholdr/](https://github.com/leon-luna-ray/placeholdr/)
 
 ## Contact
 
 Author: Ray Luna
 
 - E-Mail: leon.luna.ray@gmail.com
-- GitHub: [leon-luna-ray](https://github.com/leon-luna-ray)
+- GitHub: [leon-luna-ray](https://github.com/leon-luna-ray/)
 - Website: [https://www.rayluna.dev/](https://www.rayluna.dev/)
