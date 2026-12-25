@@ -3,7 +3,7 @@
   "name": "placeholdr",
   "main": "./worker/index.js",
   "compatibility_date": "2026-12-22",
-  "routes": [{ "pattern": "placeholdr.rayluna.dev", "custom_domain": true }],
+  "routes": [{ "pattern": "placeholdr.rayluna.app", "custom_domain": true }],
   // Explicit because adding routes turns the workers.dev address off by default
   "workers_dev": true,
   // Per IP, per Cloudflare location. period must be 10 or 60 seconds

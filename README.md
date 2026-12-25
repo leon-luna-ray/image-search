@@ -5,7 +5,7 @@
 
 A dashboard of placeholder content for filling blank CMS pages during development.
 
-[🚀 https://placeholdr.rayluna.dev/](https://placeholdr.rayluna.dev/)
+[🚀 https://placeholdr.rayluna.app/](https://placeholdr.rayluna.app/)
 
 ![Placeholdr dashboard](./public/assets/img/placeholdr-img.png)
 
@@ -43,7 +43,7 @@ This project is licensed under the [MIT](https://opensource.org/licenses/MIT) li
 
 ## Links
 
-- Live site: [https://placeholdr.rayluna.dev/](https://placeholdr.rayluna.dev/)
+- Live site: [https://placeholdr.rayluna.app/](https://placeholdr.rayluna.app/)
 - Backup: [https://placeholdr.leon-luna-ray.workers.dev/](https://placeholdr.leon-luna-ray.workers.dev/)
 - Repo: [https://github.com/leon-luna-ray/placeholdr](https://github.com/leon-luna-ray/placeholdr)
 
